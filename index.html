@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>闵行区医疗器械企业热力图（产值/社保人数/企业数量）</title>
+    <!-- 保证地图容器有高度：避免 #map height:100% 但 html/body 没高度导致白屏 -->
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      #map {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+
+    <link rel="stylesheet" type="text/css" href="./index.css" />
+
+    <!-- 高德安全密钥（必须在引入 AMap JSAPI 前） -->
+    <script>
+      window._AMapSecurityConfig = {
+        securityJsCode: "7bc048e74cb06918b5661f0d051c8227",
+      };
+    </script>
+  </head>
+
+  <body>
+    <!-- 标题区 -->
+    <div class="demo-title">
+      <h1>闵行区生物药企业热力图</h1>
+      <h3>上海市闵行区各区域医疗器械企业：企业数量 / 年产值 / 社保人数</h3>
+    </div>
+
+    <!-- 模式切换控件（必须：.mode-btn[data-mode]） -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" data-mode="output">产值热力</button>
+      <button class="mode-btn" data-mode="insured">社保人数热力</button>
+      <button class="mode-btn" data-mode="count">企业数量热力</button>
+    </div>
+
+    <!-- Tooltip（必须：#tooltip） -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <!-- 图例（必须：#customLegend + 内含 .legend-title/.legend-items） -->
+    <div class="custom-legend" id="customLegend">
+      <div class="legend-title"></div>
+      <div class="legend-items"></div>
+    </div>
+
+    <!-- 地图容器（必须：#map） -->
+    <div id="map"></div>
+
+    <!-- 先加载 AMap/Loca，再加载你的业务代码 index.js -->
+    <script src="https://webapi.amap.com/maps?v=2.0&key=a6886c9759825614030e7ea532d60ec9&plugin=AMap.Scale,AMap.ToolBar,AMap.DistrictSearch"></script>
+    <script src="https://webapi.amap.com/loca?v=2.0.0&key=a6886c9759825614030e7ea532d60ec9"></script>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
